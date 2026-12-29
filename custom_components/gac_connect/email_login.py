@@ -5,7 +5,7 @@ The SMS route is left to the library. The endpoint comes from the GAC Android ap
 """
 from __future__ import annotations
 
-from gac_connect import GacClient
+from gac_connect.client import GacClient
 from gac_connect.errors import LoginError
 
 _EMAIL_TYPE = 2
