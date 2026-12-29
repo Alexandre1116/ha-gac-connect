@@ -60,5 +60,5 @@ send_command:
       selector: { text: {} }
     params:
       name: Parameters
-      description: Optional command overrides as a mapping.
+      description: "Optional command overrides. unlock, charger-unlock, power-on and power-off need {pin: \"1234\"}."
       selector: { object: {} }

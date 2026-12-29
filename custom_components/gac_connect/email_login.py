@@ -5,13 +5,14 @@ The SMS route is left to the library. The endpoint comes from the GAC Android ap
 """
 from __future__ import annotations
 
-from gac_connect.client import GacClient
 from gac_connect.errors import LoginError
+
+from .pin import PinMixin
 
 _EMAIL_TYPE = 2
 
 
-class EmailGacClient(GacClient):
+class EmailGacClient(PinMixin):
     async def request_sms(self, mobile: str, x: int) -> None:
         if "@" not in mobile:
             return await super().request_sms(mobile, x)

@@ -1,5 +1,4 @@
-"""Lock: remote door lock. Unlocking needs the car's remote-control PIN, which the
-library does not support yet, so unlock reports a clear error instead."""
+"""Lock: remote door lock and unlock. Unlocking asks for the remote-control PIN (see pin.py)."""
 from __future__ import annotations
 
 from typing import Any
@@ -21,6 +20,7 @@ async def async_setup_entry(
 
 class GacLock(GacEntity, LockEntity):
     _attr_translation_key = "doors"
+    _attr_code_format = r"^\d{4,8}$"
 
     def __init__(self, coordinator: GacCoordinator) -> None:
         super().__init__(coordinator, "doors")
@@ -40,6 +40,6 @@ class GacLock(GacEntity, LockEntity):
         await self.coordinator.async_request_refresh()
 
     async def async_unlock(self, **kwargs: Any) -> None:
-        # Raises a PIN-required error from the library until PIN support exists.
-        await self._send(self.coordinator.client.command(self.coordinator.vin, "unlock"))
+        await self._send(self.coordinator.client.command(
+            self.coordinator.vin, "unlock", pin=kwargs.get("code")))
         await self.coordinator.async_request_refresh()
