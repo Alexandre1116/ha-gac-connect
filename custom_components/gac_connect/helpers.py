@@ -17,6 +17,7 @@ import aiohttp
 from gac_connect.client import GacClient
 from gac_connect.keys import Material, load_material
 from gac_connect.const import PROFILE_MATERIAL, RECOVERY_PAUSE, REGIONS
+from .email_login import EmailGacClient
 from gac_connect.limits import DEFAULT_LIMITER
 from gac_connect.session import TokenStore
 
@@ -74,4 +75,4 @@ async def async_build_client(
     # the wrong key and the backend rejects it outright.
     bundle = PROFILE_MATERIAL[REGIONS[region]["profile"]]
     material: Material = await hass.async_add_executor_job(load_material, bundle)
-    return GacClient(region, http, store, material=material)
+    return EmailGacClient(region, http, store, material=material)
